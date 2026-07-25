@@ -1,0 +1,464 @@
+@use "_variables.scss" as *;
+
+@use "_mixin.scss" as *;
+
+/* head */
+
+.head {
+  position: relative;
+  padding: 24px 0 25px 0;
+  background: $color13;
+
+  @include tablet {
+    padding: 27px 0 26px 0;
+  }
+
+  @include tabletMin {
+    padding-bottom: 0;
+  }
+
+  @include mobileMin {
+    padding-top: 26px;
+  }
+}
+
+.head__block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include tabletMin {
+    flex-wrap: wrap;
+  }
+}
+
+.head__logo {
+  justify-self: start;
+
+  @include tabletMin {
+    padding-left: 1px;
+    padding-bottom: 26px;
+    z-index: 1;
+  }
+
+  @include mobile {
+    padding-bottom: 24px;
+  }
+
+  @include mobileMin {
+    z-index: 0;
+    padding-left: 0;
+    padding-bottom: 26px;
+  }
+}
+
+.head__grey-block {
+  display: flex;
+
+  @include tabletMin {
+    min-width: 100%;
+    order: 1;
+    text-align: center;
+    height: 45px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 100vw;
+      height: 45px;
+      left: calc(-50vw + 50%);
+      background: $color12;
+    }
+  }
+
+  .head__anime-block {
+      width: 100%;
+    @include mobile {
+      position: absolute;
+      height: 44px;
+      top: 69px;
+      left: 0;
+      z-index: 1;
+      border-top: 1px solid $color12;
+      transition: 0.1s linear;
+      &.clicking {
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    .head__burger-btn {
+      position: relative;
+      width: 30px;
+      height: 28px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      display: none;
+      z-index: 4;
+      padding: 3px 3px 3px 0;
+      transition: 0.3s linear;
+
+      @include mobile {
+        display: flex;
+        align-self: center;
+        top: 6px;
+        left: 21px;
+
+        & span {
+          @include inTheBtn;
+          width: 20px;
+          height: 2px;
+          left: 0;
+          bottom: 14px;
+
+          @include mobileMin {
+            bottom: 10px;
+          }
+        }
+
+        & span:nth-child(1) {
+          transform: translateY(-8px);
+        }
+
+        & span:nth-child(3) {
+          transform: translateY(8px);
+          width: 10px;
+        }
+
+        &:focus .head__burger-cross {
+          background: $color8;
+        }
+
+        &:hover .head__burger-cross {
+          background: $color1;
+        }
+
+        &:active .head__burger-cross {
+          background: $color2;
+        }
+
+        &.clicking {
+          &.head__burger-btn {
+            @include roundBtn;
+            top: 12px;
+            width: 18px;
+            height: 18px;
+            @include roundBtnStyles;
+
+            &:hover .head__burger-cross {
+              background: $color8;
+            }
+
+            &:active .head__burger-cross {
+              background: $color8;
+            }
+          }
+          & span {
+            width: 11px;
+            height: 1px;
+            left: 4px;
+            bottom: 9px;
+            transition: transform 0.3s;
+          }
+
+          & span:nth-child(1) {
+            transform: translateY(0) rotate(45deg);
+          }
+
+          & span:nth-child(2) {
+            opacity: 0;
+          }
+
+          & span:nth-child(3) {
+            transform: translateY(0) rotate(-45deg);
+          }
+        }
+      }
+    }
+  }
+}
+
+.head__menu {
+  display: flex;
+  align-self: center;
+  min-width: 750px;
+  min-height: 20px;
+
+  @include tablet {
+    margin-right: 0;
+    min-width: 570px;
+  }
+
+  @include tabletMin {
+    min-width: 100%;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: start;
+    position: absolute;
+    top: 0;
+    left: -100%;
+    padding: 44px 0 36px 21px;
+    background: $color13;
+    z-index: 3;
+    height: 100vh;
+    min-width: 60%;
+    overflow: auto;
+    transition: 0.3s linear;
+  }
+  &.clicking {
+    left: 0;
+  }
+
+  @include mobileMin {
+    min-width: 100%;
+  }
+
+  .head__list {
+    display: flex;
+    justify-content: space-between;
+    align-self: center;
+    width: 100%;
+    flex-grow: 1;
+    margin: 0;
+    padding: 0;
+
+    @include tablet {
+      margin-bottom: 2px;
+      padding-left: 3px;
+    }
+
+    @include tabletMin {
+      z-index: 1;
+      margin-bottom: 0;
+      padding: 13px 0 15px 0;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      align-self: start;
+      justify-content: flex-start;
+      row-gap: 30px;
+      height: 100%;
+      margin-bottom: auto;
+      overflow: auto;
+    }
+
+    .head__list-item {
+      display: flex;
+
+      .head__link {
+        @include large-text;
+        color: $color8;
+        padding: 1px 4px;
+        transition: 0.3s linear;
+
+        &:focus {
+          background: $color2;
+          color: $color8;
+        }
+
+        &:hover {
+          color: $color1;
+        }
+
+        &:active {
+          background: $color13;
+          color: $color3;
+        }
+
+        @include tabletMin {
+          padding: 1px 0;
+          order: 1;
+          &:active {
+            background: $color12;
+          }
+        }
+
+        @include mobile {
+          &:active {
+            background: $color13;
+          }
+        }
+      }
+    }
+  }
+
+  .head__tel {
+    display: none;
+    align-items: center;
+    @include large-text;
+    color: $color1;
+
+    .head__picture {
+      transition: 0.3s linear;
+    }
+
+    @include mobile {
+      display: flex;
+      font-weight: 500;
+      font-size: 14px;
+    }
+  }
+}
+
+.head__btn {
+  background: $color13;
+  color: $color8;
+  border: none;
+  cursor: pointer;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  padding-left: 54px;
+  opacity: 1;
+  pointer-events: auto;
+
+  .head__search {
+    width: 25px;
+    height: 25px;
+    transition: 0.3s linear;
+    @include mobile {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  @include tabletMin {
+    padding-bottom: 26px;
+    align-self: start;
+    margin-left: 0;
+    padding-left: 0;
+
+    &:focus {
+      color: $color3;
+    }
+
+    &:hover {
+      color: $color1;
+    }
+
+    &:active {
+      color: $color2;
+    }
+
+  }
+
+   @include mobile {
+      width: 20px;
+      height: 20px;
+    }
+
+}
+
+.head__modal-form {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s linear;
+  right: 21px;
+  left: 21px;
+  top: 27px;
+
+  @include tabletMin {
+    &.head__show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  @include mobileMin {
+    top: 23px;
+  }
+}
+
+.head__modal {
+  position: relative;
+  height: 30px;
+  min-width: 342px;
+  padding: 5px, 0;
+  background: $color13;
+
+  @include mobile {
+    right: 0;
+    min-width: 245px;
+  }
+
+  .head__btn-form {
+    top: 0;
+    right: 0;
+    @include roundBtn;
+
+    & span:nth-child(1) {
+      transform: translateY(0) rotate(45deg);
+    }
+
+    & span:nth-child(2) {
+      transform: translateY(0) rotate(-45deg);
+    }
+
+    @include mobile {
+      width: 18px;
+      height: 18px;
+    }
+
+    & .head__cross {
+      @include inTheBtn;
+      width: 15px;
+      height: 1px;
+      right: 4px;
+
+      @include mobile {
+        width: 11px;
+        right: 3px;
+      }
+    }
+
+    @include roundBtnStyles;
+  }
+
+  .head__form {
+    position: absolute;
+    top: 0;
+    right: 32px;
+    align-items: center;
+    max-width: 205px;
+    background: inherit;
+    border: 0;
+    transition: 0.3s linear;
+
+    @include mobileMin {
+      min-width: 245px;
+    }
+
+    .head__input {
+      background: $color13;
+      border: none;
+      border-bottom: 1px solid $color9;
+      font-size: 16px;
+      flex-grow: 1;
+      padding-block: 4px;
+      color: $color8;
+      width: 100%;
+      transition: 0.3s linear;
+
+      &:focus {
+        border-bottom: 1px solid $color1;
+      }
+
+      &:hover {
+        border-bottom: 1px solid $color1;
+      }
+
+      &:active {
+        border-bottom: 1px solid $color3;
+      }
+
+      @include mobileMin {
+        font-size: 14px;
+      }
+    }
+  }
+}

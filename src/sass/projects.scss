@@ -1,0 +1,572 @@
+@use "_variables.scss" as *;
+
+@use "_mixin.scss" as *;
+
+.projects {
+  padding-top: 67px;
+  padding-bottom: 66px;
+
+  @include tablet {
+    padding-top: 68px;
+    padding-bottom: 34px;
+  }
+
+  @include tabletMin {
+    padding-top: 67px;
+    padding-bottom: 35px;
+  }
+
+  @include mobileMax {
+    padding: 30px 0;
+  }
+
+  @include mobileMin {
+    padding-top: 49px;
+    padding-bottom: 28px;
+  }
+}
+
+.projects__hidden {
+  display: none;
+}
+
+.projects__heading {
+  @include textHeading;
+  color: $color13;
+  margin-bottom: 13px;
+
+  @include mobileMin {
+    font-size: 18px;
+    margin-bottom: 17px;
+  }
+}
+
+.projects__grid-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 30px;
+
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  @include tablet {
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 0;
+    column-gap: 30px;
+    row-gap: 23px;
+  }
+
+  @include tabletMin {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: auto 23px auto 31px auto 25px auto;
+    row-gap: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(5, auto);
+    column-gap: 25px;
+    row-gap: 24px;
+  }
+
+  @include mobileMin {
+    row-gap: 0;
+    grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: auto 25px auto 24px auto 24px auto 24px auto 26px auto 24px auto;
+  }
+
+  .projects__grid1 {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+    @include minCard;
+
+    @include tablet {
+      grid-column: 1 / 3;
+      grid-row: 1 / 2;
+
+      .projects__title {
+        top: 6px;
+        right: 7px;
+        padding: 9px 16px 6px 14px;
+      }
+
+      .projects__block-content .projects__text-content {
+        @include linesOfText2;
+        margin-bottom: 16px;
+        padding-right: 7px;
+      }
+    }
+
+    @include tabletMin {
+      grid-column: 1 / 3;
+      grid-row: 1 / 2;
+
+      .projects__title {
+        padding: 8px 14px 6px 14px;
+      }
+
+      .projects__block-content .projects__text-content {
+        @include linesOfText3;
+        margin-bottom: 10px;
+        padding: 0;
+      }
+    }
+
+    @include mobile {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+    }
+
+    @include mobileMin {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+
+      .projects__title {
+        font-size: 12px;
+        padding: 5px 14px;
+        top: 4px;
+        right: 5.5px;
+      }
+      }
+    }
+
+  .projects__grid2 {
+    grid-column: 3 / 5;
+    grid-row: 1 / 2;
+    @include minCard;
+
+    @include tablet {
+      flex-direction: column;
+      grid-column: 3 / 5;
+      grid-row: 1 / 2;
+
+      .projects__title {
+        top: 6px;
+        right: 8px;
+        padding: 9px 15px 6px 15px;
+      }
+
+      .projects__block-content {
+      .projects__text-content {
+        @include linesOfText2;
+        margin-bottom: 16px;
+      }
+    
+      @include tabletMin {
+        flex-direction: column;
+        grid-column: 3 / 5;
+        grid-row: 1 / 2;
+
+        .projects__title {
+          padding: 8px 14px 6px 14px;
+        }
+
+        .projects__block-content .projects__text-content {
+          @include linesOfText3;
+          margin-bottom: 10px;
+          padding: 0;
+
+          .projects__data .projects__block-beginning {
+            display: none;
+          }
+
+          .projects__data .projects__block-end {
+            display: inline;
+          }
+        }
+      }
+    }
+
+    @include mobile {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+    }
+
+    @include mobileMin {
+      grid-column: 1 / 2;
+      grid-row: 3 / 4;
+
+      .projects__title {
+        font-size: 12px;
+        padding: 5px 14px;
+        top: 4px;
+        right: 5.5px;
+      }
+
+      .projects__block-content {
+        .projects__text-content {
+          margin-bottom: 10px;
+        }
+      }
+    }
+  }
+}
+  .projects__grid3 {
+    grid-column: 5 / 7;
+    grid-row: 1 / 2;
+    @include minCard;
+
+    @include tablet {
+      grid-column: 5 / 9;
+      grid-row: 1 / 2;
+
+      .projects__title {
+        top: 6px;
+        right: 8px;
+        padding: 9px 15px 6px 14px;
+      }
+
+      .projects__block-content .projects__text-content {
+        @include linesOfText2;
+        margin-bottom: 16px;
+      }
+    }
+
+    @include tabletMin {
+      grid-column: 5 / 7;
+      grid-row: 1 / 2;
+
+      .projects__title {
+        padding: 8px 14px 6px 14px;
+      }
+
+      .projects__block-content .projects__text-content {
+        @include linesOfText2;
+        margin-bottom: 10px;
+        padding: 0;
+      }
+    }
+
+    @include mobile {
+      grid-column: 1 / 3;
+      grid-row: 3 / 4;
+    }
+
+    @include mobileMin {
+      grid-column: 1 / 2;
+      grid-row: 5 / 6;
+
+      .projects__title {
+        font-size: 12px;
+        padding: 5px 14px;
+        top: 4px;
+        right: 5.5px;
+      }
+
+      .projects__block-content {
+        .projects__text-content {
+          margin-bottom: 10px;
+        }
+      }
+    }
+  }
+
+  .projects__grid4 {
+    grid-column: 7 / 13;
+    grid-row: 1 / 2;
+    background-image: url("../img/projects41.jpg");
+    @include maxCard;
+
+    @include tablet {
+      grid-column: 1 / 6;
+      grid-row: 2 / 3;
+      background-image: url("../img/projects42.jpg");
+      padding: 30px 268px 30px 30px;
+
+       .projects__title {
+        padding: 9px 16px 6px 13px;
+      }
+
+      .projects__btn {
+        padding: 14px 20px 11px 19px;
+      }
+    }
+
+    @include tabletMin {
+      grid-column: 1 / 7;
+      grid-row: 3 / 4;
+      background-image: url("../img/projects43.jpg");
+      padding: 31px 390px 28px 31px;
+
+      .projects__title {
+        padding-right: 14px;
+      }
+
+      .projects__text {
+        margin-bottom: 47px;
+        padding: 0;
+      }
+
+      .projects__btn {
+        padding: 13px 20px 12px 18px;
+      }
+    }
+
+    @include mobileMax {
+      padding-right: 200px;
+    }
+
+    @include mobile {
+      grid-column: 1 / 3;
+      grid-row: 2 / 3;
+      padding: 30px 100px 30px 30px;
+    }
+
+    @include mobileMin {
+      grid-column: 1 / 2;
+      grid-row: 7 / 8;
+      background-image: url("../img/projects44.jpg");
+      padding: 196px 30px 30px 30px;
+
+      .projects__text {
+        padding: 0;
+      }
+
+      .projects__title {
+        font-size: 12px;
+        padding: 5px 14px 5px 14px;
+        top: 4px;
+        right: 5px;
+      }
+
+      .projects__data {
+        margin-bottom: 6px;
+      }
+
+      .projects__head {
+        margin-bottom: 9px;
+      }
+
+      .projects__text {
+        font-size: 14px;
+        line-height: 18px;
+        margin-bottom: 16px;
+      }
+
+      .projects__btn {
+        font-size: 14px;
+        padding: 9px 18px 9px 18px;
+      }
+    }
+  }
+
+  .projects__grid5 {
+    grid-column: 1 / 7;
+    grid-row: 2 / 3;
+    background-image: url("../img/projects51.jpg");
+    @include maxCard;
+
+    @include tablet {
+      grid-column: 4 / 9;
+      grid-row: 3 / 4;
+      background-image: url("../img/projects52.jpg");
+      padding: 30px 268px 30px 30px;
+
+      .projects__title {
+        top: 8px;
+        padding: 7px 15px 6px 13px;
+      }
+
+      .projects__text {
+        padding-left: 0;
+      }
+
+      .projects__btn {
+        padding: 14px 20px 13px 19px;
+      }
+    }
+
+    @include tabletMin {
+      grid-column: 1 / 7;
+      grid-row: 7 / 8;
+      background-image: url("../img/projects53.jpg");
+      padding: 31px 392px 29px 30px;
+
+      .projects__title {
+        padding-right: 14px;
+      }
+
+      .projects__text {
+        margin-bottom: 47px;
+        padding: 0;
+      }
+
+      .projects__btn {
+        padding: 13px 20px 13px 18px;
+      }
+    }
+
+    @include mobileMax {
+      padding-right: 200px;
+    }
+
+    @include mobile {
+      grid-column: 1 / 3;
+      grid-row: 4 / 5;
+      padding: 30px 100px 30px 30px;
+    }
+
+    @include mobileMin {
+      grid-column: 1 / 2;
+      grid-row: 13 / 14;
+      background-image: url("../img/projects54.jpg");
+      padding: 198px 30px 30px 30px;
+
+      .projects__text {
+        padding: 0;
+      }
+
+      .projects__title {
+        font-size: 12px;
+        padding: 5px 14px 5px 14px;
+        top: 4px;
+        right: 5px;
+      }
+
+      .projects__data {
+        margin-bottom: 5px;
+      }
+
+      .projects__head {
+        margin-bottom: 9px;
+      }
+
+      .projects__text {
+        font-size: 14px;
+        line-height: 18px;
+        margin-bottom: 22px;
+      }
+
+      .projects__btn {
+        font-size: 14px;
+        padding: 9px 18px 9px 18px;
+      }
+    }
+  }
+
+  .projects__grid6 {
+    grid-column: 7 / 10;
+    grid-row: 2 / 3;
+    @include minCard;
+
+    @include tablet {
+      grid-column: 6 / 9;
+      grid-row: 2 / 3;
+
+      .projects__title {
+        padding: 8px 16px 6px 14px;
+      }
+
+      .projects__block-content .projects__text-content {
+        margin-bottom: 18px;
+      }
+    }
+
+    @include tabletMin {
+      grid-column: 1 / 4;
+      grid-row: 5 / 6;
+
+      .projects__block-content .projects__text-content {
+        margin-bottom: 15px;
+      }
+    }
+
+    @include mobile {
+      grid-column: 1 / 2;
+      grid-row: 5 / 6;
+    }
+
+    @include mobileMin {
+      grid-column: 1 / 2;
+      grid-row: 9 / 10;
+
+      .projects__title {
+        font-size: 12px;
+        padding: 5px 14px;
+        top: 4px;
+        right: 5.5px;
+      }
+
+      .projects__block-content .projects__text-content {
+        margin-bottom: 11px;
+        padding-left: 2px;
+      }
+
+      .projects__data {
+        .projects__data-correct {
+          display: none;
+        }
+
+        .projects__data-incorrect {
+          display: inline;
+        }
+      }
+    }
+  }
+
+  .projects__grid7 {
+    grid-column: 10 / 13;
+    grid-row: 2 / 3;
+    @include minCard;
+
+    @include tablet {
+      grid-column: 1 / 4;
+      grid-row: 3 / 4;
+
+      .projects__title {
+        top: 6px;
+        padding: 9px 14px 6px 14px;
+      }
+
+      .projects__block-content .projects__text-content {
+        margin-bottom: 18px;
+      }
+    }
+
+    @include tabletMin {
+      grid-column: 4 / 7;
+      grid-row: 5 / 6;
+
+      .projects__block-content .projects__text-content {
+        margin-bottom: 15px;
+      }
+    }
+
+    @include mobile {
+      grid-column: 2 / 3;
+      grid-row: 5 / 6;
+    }
+
+    @include mobileMin {
+      grid-column: 1 / 2;
+      grid-row: 11 / 12;
+
+      .projects__title {
+        font-size: 12px;
+        padding: 5px 14px;
+        top: 4px;
+        right: 5.5px;
+      }
+
+      .projects__block-content .projects__text-content {
+        margin-bottom: 10px;
+        padding-left: 1px;
+      }
+
+      .projects__data {
+        .projects__data-right {
+          display: none;
+        }
+
+        .projects__data-wrong {
+          display: inline;
+        }
+      }
+    }
+  }
+}

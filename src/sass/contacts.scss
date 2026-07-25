@@ -1,0 +1,507 @@
+@use '_variables.scss' as *;
+
+@use '_mixin.scss' as *;
+
+.contacts {
+    padding-bottom: 66px;
+    padding-bottom: 67px;
+
+    @include tablet {
+        padding-top: 33px;
+        padding-bottom: 69px;
+    }
+
+    @include mobile {
+        padding-top: 6px;
+        padding-bottom: 51px;
+    }
+
+}
+
+.contacts__heading {
+    @include textHeading;
+    color: $color13;
+    margin-bottom: 18px;
+
+    @include tablet {
+       margin-bottom: 16px;
+    }
+
+    @include tabletMin {
+        margin-bottom: 23px;
+    }
+
+    @include mobileMin {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+}
+
+.contacts__grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 6px auto auto;
+    column-gap: 30px;
+
+    @include tablet {
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-rows: 7px auto auto;
+    }
+
+    @include tabletMin {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, auto);
+        row-gap: 24px;
+    }
+
+    @include mobile {
+        grid-template-columns: repeat(1, 1fr);
+        grid-template-rows: repeat(2, auto);
+    }
+
+    @include mobileMin {
+        row-gap: 23px;
+    }
+}
+
+.contacts__grid1 {
+    position: relative;
+    display: flex;
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+    background-image: url("../img/contacts81.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    overflow: hidden;
+    max-height: 460px;
+
+    @include tablet {
+        grid-column: 1 / 6;
+        grid-row: 2 / 3;
+        background-image: url("../img/contacts82.jpg");
+    }
+
+    @include tabletMin {
+        grid-column: 1 / 4;
+        grid-row: 1 / 2;
+        background-image: url("../img/contacts81.jpg");
+        min-height: 460px;
+    }
+
+    @include mobile {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+        background-image: url("../img/contacts81.jpg");
+    }
+
+    @include mobileMin {
+        background-image: url("../img/contacts84.jpg");
+        min-height: 472px;
+        margin: 0 -21px;
+    }
+
+}
+
+.contacts__btn-open {
+    position: absolute;
+    border: 0;
+    border-radius: 50%;
+    background: $color1;
+    cursor: grab;
+    width: 12px;
+    height: 12px;
+    top: 93px;
+    right: 227px;
+    padding: 0;
+    transition: .3s linear;
+    
+    .contacts__picture {
+    width: 12px;
+    height: 12px;
+    transition: .3s linear;
+    }
+
+    @include tablet {
+        right: 95px;
+    }
+
+    @include tabletMin {
+        top: 94px;
+        right: 218px;
+    }
+
+    @include mobileMin {
+        top: 93px;
+        right: 45px;
+    }
+
+}
+
+.contacts__btn-open:focus {
+    background: $color3;
+}
+
+.contacts__btn-open:hover {
+    background: $color2;
+}
+
+.contacts__btn-open:active {
+    background: $color4;
+}
+
+ .contacts__anime-block {
+    width: 100%;
+    transition: .3s linear;
+    &.active {
+        background: rgba(0, 0, 0, 0.8);
+      }
+}
+
+.contacts__modal {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    padding: 175px 75px 143px 60px;
+    background: $color14;
+    max-width: 410px;
+    left: -100%;
+    height: 100%;
+    transition: .3s linear;
+     &.active {
+    left: 0;
+}
+
+    @include tablet {
+        padding: 25px 240px 16px 30px;
+        left: 0;
+        bottom: -100%;
+        max-width: 100%;
+        max-height: 157px;
+        &.active {
+    bottom: 0;
+        }
+    }
+
+    @include tabletMin {
+        padding: 25px 260px 16px 30px;
+    }
+
+     @include mobileMax {
+        padding: 25px 100px 16px 30px;
+     }
+
+    @include mobile {
+        padding: 20px;
+    }
+
+    @include mobileMin {
+        padding: 27px 35px 5px 19px;
+    }
+}
+
+.contacts__btn-close {
+    @include roundBtn;
+    top: 20px;
+    right: 20px;
+    width: 20px;
+    height: 20px;
+    @include roundBtnStyles;
+
+    @include tablet {
+        right: 21px;
+    }
+
+    & span {
+        @include inTheBtn;
+        width: 14px;
+        height: 1px;
+        left: 3px;
+        bottom: 9px;
+    }
+
+    & span:nth-child(1) {
+        transform: translateY(0) rotate(45deg);
+    }
+
+    & span:nth-child(2) {
+        transform: translateY(0) rotate(-45deg);
+    }
+}
+
+.contacts__minheading-modal {
+    font-family: TT Firs Neue;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 22px;
+    margin: 0;
+    margin-bottom: 5px;
+    color: $color8;
+
+    @include tabletMin {
+        margin-bottom: 6px;
+    }
+
+    @include mobile {
+        font-size: 18px;
+    }
+
+    @include mobileMin {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+}
+
+.contacts__text-modal {
+    line-height: 27px;
+    color: $color10;
+    margin: 0;
+
+    @include tablet {
+        line-height: 28px;
+    }
+
+    @include mobile {
+        font-size: 14px;
+        line-height: 18px;
+    }
+}
+
+.contacts__address {
+    display: inline;
+
+    @include mobile {
+        display: none;
+    }
+}
+
+.contacts__transfer-address {
+    display: none;
+
+    @include mobile {
+        display: inline;
+    }
+}
+
+.contacts__descr {
+    display: inline-block;
+
+    @include tablet {
+        display: inline;
+    }
+
+    @include tabletMin {
+        display: inline-block;
+    }
+
+    @include mobileMin {
+        margin-bottom: 11px;
+    }
+}
+
+.contacts__tel {
+    display: inline-block;
+    font-family: TT Firs Neue;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    height: 28px;
+    color: $color1;
+    transition: .3s linear;
+
+    @include tablet {
+        padding-left: 6px;
+    }
+
+    @include tabletMin {
+        padding-left: 0;
+    }
+
+    @include mobile {
+        font-size: 14px;
+    }
+}
+
+.contacts__a-tube {
+    vertical-align: middle;
+    color: currentColor;
+    width: 22px;
+    height: 22px;
+    transition: .3s linear;
+
+    @include mobile {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.contacts__tel:focus {
+    color: $color3;
+}
+
+.contacts__tel:hover {
+    color: $color2;
+}
+
+.contacts__tel:active {
+    color: $color1;
+}
+
+.contacts__grid2 {
+    grid-column: 3 / 4;
+    grid-row: 1 / 3;
+
+    @include tablet {
+        grid-column: 6 / 9;
+        grid-row: 1 / 3;
+    }
+
+    @include tabletMin {
+        grid-column: 1 / 3;
+        grid-row: 2 / 3;
+    }
+
+    @include mobile {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+    }
+
+    @include mobileMin {
+        position: static;
+    }
+
+}
+
+.contacts__minheading {
+    @include textMinHeading;
+    color: $color13;
+    margin-bottom: 5px;
+
+    @include mobileMin {
+        position: relative;
+        font-size: 18px;
+        margin-bottom: 8px;
+        top: 0;
+    }
+}
+
+.contacts__text {
+    @include text;
+    color: $color11;
+    margin-bottom: 13px;
+
+    @include tabletMin {
+        margin-bottom: 15px;
+    }
+
+    @include mobileMin {
+        padding-top: 0;
+        font-size: 14px;
+        line-height: 18px;
+    }
+}
+
+.contacts__form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20.5px;
+
+    @include tablet {
+        gap: 20px;
+        max-width: 466px;
+    }
+
+    @include mobile {
+        max-width: 100%;
+    }
+
+    @include mobileMin {
+        gap: 20px;
+    }
+}
+
+.contacts__label {
+    position: relative;
+    width: 100%;
+}
+
+.contacts__form-mistake {
+    @include formMistake;
+}
+
+.contacts__form-night {
+    color: $color13;
+    background: $color9;
+    border: 1px solid $color9;
+    padding: 15px 0 14px 23px;
+    @include formNight;
+
+    @include tabletMin {
+        padding: 14px 0 14px 22px;
+    }
+
+    @include mobileMin {
+        padding: 10px 0 10px 22px;
+        font-size: 14px;
+    }
+}
+
+.contacts__form-message {
+    width: 100%;
+    border: none;
+    outline: none;
+    min-height: 150px;
+    @include text;
+    color: $color13;
+    background: $color9;
+    border: 1px solid $color9;
+    padding: 14px 0 0 23px;
+    resize: none;
+    cursor: pointer;
+    transition: .3s linear;
+
+    @include mobileMin {
+        padding-top: 9px;
+        font-size: 14px;
+    }
+
+    &::placeholder {
+        color: $color10;
+        transition: .3s linear;
+    }
+
+    &:focus {
+        border: 1px solid $color1;
+    }
+
+    &:hover::placeholder {
+        color: $color1;
+    }
+
+    &:active {
+        border: 1px solid $color12;
+    }
+
+    &:active::placeholder {
+        color: $color10;
+    }
+
+}
+
+.contacts__btn {
+    @include btn;
+    padding: 12.5px 20px 12.5px 19px;
+
+    @include tablet {
+        padding: 12px 20px 12px 19px;
+    }
+
+    @include tabletMin {
+        padding: 12px 20px 14px 19px;
+    }
+
+    @include mobileMin {
+        padding: 8px 18px 8px 20px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,423 @@
+@use '_variables.scss' as *;
+
+@mixin large-text() {
+    font-family: TT Firs Neue;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+}
+
+@mixin text() {
+    font-family: Roboto;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    color: $color8;
+    margin: 0;
+}
+
+@mixin repitPositionSize() {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+
+@mixin textHeading() {
+    font-family: TT Firs Neue;
+    font-weight: 700;
+    font-size: 24px;
+    color: $color8;
+    margin: 0;
+}
+
+@mixin textMinHeading() {
+    font-family: TT Firs Neue;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 22px;
+    color: $color8;
+    margin: 0;
+}
+
+@mixin roundBtn() {
+    position: absolute;
+    padding: 0;
+    width: 23px;
+    height: 23px;
+    border: none;
+    border-radius: 50%;
+    background: $color5;
+    cursor: pointer;
+    transition: .3s linear;
+}
+
+@mixin inTheBtn() {
+    display: inline-block;
+    position: absolute;
+    background: $color8;
+    transition: .3s linear;
+}
+
+@mixin roundBtnStyles() {
+    &:focus {
+        background: $color5;
+    }
+
+    &:hover {
+        background: $color1;
+    }
+
+    &:active {
+        background: $color6;
+    }
+}
+
+@mixin btn() {
+    font-family: Roboto;
+    font-weight: 700;
+    font-size: 16px;
+    color: $color8;
+    border: none;
+    padding: 12px 20px 12px 20px;
+    background: $color1;
+    border: 3px solid $color1;
+    width: fit-content;
+    cursor: pointer;
+    transition: .3s linear;
+
+    &:focus {
+        border: 3px solid $color3;
+    }
+
+    &:hover {
+        background: $color2;
+        border: 3px solid $color2;
+    }
+
+    &:active {
+        background: $color3;
+        border: 3px solid $color3;
+    }
+
+}
+
+@mixin formMistake() {
+    position: absolute;
+    color: $color6;
+    font-family: Roboto;
+    font-weight: 400;
+    font-size: 9px;
+    left: 23px;
+    top: 5px;
+    opacity: 0;
+}
+
+@mixin formNight() {
+    padding-left: 23px;
+    font-family: Roboto;
+    font-weight: 400;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+    transition: .3s linear;
+
+    &::placeholder {
+        color: $color10;
+        transition: .3s linear;
+    }
+
+    &:focus {
+        border: 1px solid $color1;
+    }
+
+    &:hover::placeholder {
+        color: $color1;
+    }
+
+    &:active {
+        border: 1px solid $color12;
+    }
+
+    &:active::placeholder {
+        color: $color8;
+    }
+
+    &:invalid {
+        outline: 1px solid $color6;
+    }
+
+    &:invalid:placeholder-shown {
+        outline: 1px solid $color10;
+    }
+
+    &:invalid+.form__mistake {
+        opacity: 1;
+    }
+
+    &:invalid:placeholder-shown+.form__mistake {
+        opacity: 0;
+    }
+
+}
+
+@mixin projectsTitle() {
+    position: absolute;
+    background: $color13;
+    color: $color8;
+    font-family: Roboto;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    padding: 8px 14px 6px 14px;
+    top: 7px;
+    right: 7px;
+}
+
+@mixin titleData() {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        color: $color11;
+        transition: .3s linear;
+            .projects__calendar {
+          margin-right: 4px;
+          width: 14px;
+          height: 14px;}
+
+    .projects__time {
+        @include text;
+        font-size: 12px;
+        color: currentColor;
+    }
+
+}
+
+@mixin minCard() {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: .3s linear;
+
+    &:focus-within {
+        outline: 1px solid $color2;
+    }
+
+    &:focus-within .projects__block-content .projects__text-content {
+        color: $color8;
+    }
+
+    &:focus-within .projects__block-content {
+        background: $color1;
+        color: $color8;
+    }
+
+    &:focus-within .projects__block-content .projects__data {
+        color:$color8;
+    }
+
+    &:hover {
+        outline: 1px solid $color1;
+    }
+
+    &:active>.projects__block-content {
+        background: $color1;
+    }
+
+    .projects__block-content {
+        display: flex;
+        flex-direction: column;
+        padding-top: 18px;
+        height: 100%;
+        transition: .3s linear;
+
+        .projects__block-end {
+            display: none;
+        }
+
+        .projects__text-content {
+            display: -webkit-box;
+            text-overflow: ellipsis;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            @include text;
+            margin-bottom: 10px;
+            color: $color13;
+            transition: .3s linear;
+        }
+
+        .projects__data {
+            @include titleData;
+            margin-top: auto;
+
+            &-incorrect {
+                display: none;
+            }
+
+            &-wrong {
+                display: none;
+            }
+        }
+
+    }
+
+    .projects__link-card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: inline-block;
+        z-index: 3;
+        transition: .3s linear;
+    }
+
+    .projects__title {
+        @include projectsTitle;
+    }
+
+}
+
+@mixin linesOfText2() {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+@mixin linesOfText3() {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+@mixin maxCard() {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    padding: 22px 306px 30px 29px;
+
+    .projects__title {
+        @include projectsTitle;
+    }
+
+    .projects__data {
+        @include titleData;
+        margin: 0;
+        margin-bottom: 2px;
+    }
+
+    .projects__head {
+        @include textHeading;
+        line-height: 24px;
+        letter-spacing: 0%;
+        margin-bottom: 6px;
+    }
+
+    .projects__text {
+        @include text;
+        padding-left: 1px;
+    }
+
+    .projects__btn {
+        font-family: Roboto;
+        font-weight: 700;
+        font-size: 16px;
+        color: $color8;
+        background-color: transparent;
+        border: none;
+        border: 3px solid $color1;
+        width: fit-content;
+        margin-top: auto;
+        padding: 14px 20px 11px 20px;
+        cursor: pointer;
+        transition: .3s linear;
+
+        &:focus {
+            background: $color2;
+        }
+
+        &:hover {
+            background: $color1;
+        }
+
+        &:active {
+            background: $color3;
+            border: 3px solid $color3;
+        }
+
+    }
+
+}
+
+@mixin projectsBackground() {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    padding: 23px 306px 30px 29px;
+    transition: .3s linear;
+
+    &:focus-within {
+        outline: 1px solid $color2;
+    }
+
+    &:focus-within .projects__block-content .projects__text-content {
+        color: $color8;
+    }
+
+    &:focus-within .projects__block-content {
+        background: $color1;
+    }
+
+    &:focus-within .projects__block-content {
+        color: $color8;
+    }
+
+    &:focus-within .projects__block-content .projects__data .projects__time {
+        color: $color8;
+    }
+
+    &:hover {
+        outline: 1px solid $color1;
+    }
+
+    &:active>.projects__block-content {
+        background: $color1;
+    }
+
+}
+
+@mixin tablet() {
+    @media (max-width: 1200px) {
+        @content;
+    }
+}
+
+@mixin tabletMin() {
+    @media (max-width: 950px) {
+        @content;
+    }
+}
+
+@mixin mobileMax() {
+    @media (max-width: 767px) {
+        @content;
+    }
+}
+
+@mixin mobile() {
+    @media (max-width: 576px) {
+        @content;
+    }
+}
+
+@mixin mobileMin() {
+    @media (max-width: 400px) {
+        @content;
+    }
+}
